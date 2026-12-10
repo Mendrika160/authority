@@ -22,6 +22,8 @@ docker compose exec api python -m scripts.seed
 
 ## Develop
 
+Enable the secret guard once per clone: `git config core.hooksPath .githooks`. It blocks `.env`, key files and hardcoded passwords from being committed.
+
 ```bash
 python -m venv .venv && .venv/bin/pip install -e ".[dev]"
 .venv/bin/pytest

@@ -1,0 +1,19 @@
+#!/bin/sh
+fail=0
+
+blocked=$(git diff --cached --name-only --diff-filter=ACM | grep -E '(^|/)\.env($|\.)|\.pem$|\.key$' | grep -v '\.env\.example$')
+if [ -n "$blocked" ]; then
+  echo "Refusing to commit secret files:"
+  echo "$blocked"
+  fail=1
+fi
+
+leaks=$(git diff --cached -U0 --diff-filter=ACM | grep -E '^\+' | grep -vE '^\+\+\+' \
+  | grep -E 'BEGIN [A-Z ]*PRIVATE KEY|[A-Z_]*(PASSWORD|SECRET|API_KEY|TOKEN)[[:space:]]*[:=][[:space:]]*[^[:space:]$<{?"'"'"'-]')
+if [ -n "$leaks" ]; then
+  echo "Refusing to commit what looks like a hardcoded secret:"
+  echo "$leaks"
+  fail=1
+fi
+
+exit $fail
