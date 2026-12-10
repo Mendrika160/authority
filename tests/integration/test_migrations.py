@@ -6,7 +6,6 @@ from alembic.config import Config
 from sqlalchemy import create_engine, inspect
 
 import app.models  # noqa: F401
-from app.core.config import get_settings
 from app.db.base import Base
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -38,9 +37,7 @@ def describe(engine) -> dict[str, dict]:
 def migrated_url(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> str:
     url = f"sqlite+aiosqlite:///{tmp_path / 'migrated.db'}"
     monkeypatch.setenv("DATABASE_URL", url)
-    get_settings.cache_clear()
-    yield url
-    get_settings.cache_clear()
+    return url
 
 
 def test_migration_matches_metadata(migrated_url: str, tmp_path: Path):

@@ -3,11 +3,14 @@ from functools import lru_cache
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
-class Settings(BaseSettings):
+class DatabaseSettings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
-    environment: str = "dev"
     database_url: str
+
+
+class Settings(DatabaseSettings):
+    environment: str = "dev"
     redis_url: str
     jwt_issuer: str = "authority"
     jwt_audience: str = "authority-clients"

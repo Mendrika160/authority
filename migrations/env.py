@@ -3,7 +3,7 @@ import asyncio
 from alembic import context
 from sqlalchemy.engine import Connection
 
-from app.core.config import get_settings
+from app.core.config import DatabaseSettings
 from app.db.base import Base
 from app.db.session import make_engine
 from app.models import *  # noqa: F403
@@ -18,7 +18,7 @@ def run_migrations(connection: Connection) -> None:
 
 
 async def run_online() -> None:
-    engine = make_engine(get_settings().database_url)
+    engine = make_engine(DatabaseSettings().database_url)
     async with engine.connect() as connection:
         await connection.run_sync(run_migrations)
     await engine.dispose()
@@ -26,7 +26,7 @@ async def run_online() -> None:
 
 if context.is_offline_mode():
     context.configure(
-        url=get_settings().database_url, target_metadata=target_metadata, literal_binds=True
+        url=DatabaseSettings().database_url, target_metadata=target_metadata, literal_binds=True
     )
     with context.begin_transaction():
         context.run_migrations()
