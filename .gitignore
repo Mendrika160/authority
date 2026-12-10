@@ -1,0 +1,13 @@
+.venv/
+.env
+__pycache__/
+*.py[cod]
+*.pem
+*.key
+keys/
+.pytest_cache/
+.ruff_cache/
+graphify-out/
+.coverage
+*.egg-info/
+*.db
